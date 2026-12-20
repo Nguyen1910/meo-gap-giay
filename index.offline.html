@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<meta name="theme-color" content="#FFF2F6">
+	<title>Mèo Gấp Giấy • Offline</title>
+	<style>
+		* { box-sizing: border-box; }
+		html, body {
+			margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
+			display: flex; align-items: center; justify-content: center;
+			background: #FFF2F6;
+			background-image: radial-gradient(#F5C4D6 2px, transparent 2px);
+			background-size: 32px 32px;
+			color: #4A2A32;
+			font-family: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+		}
+		.card {
+			width: min(350px, 88vw);
+			background: #FFFFFF;
+			border: 3px solid #4A2A32;
+			border-radius: 26px;
+			box-shadow: 0 6px 0 #4A2A32;
+			padding: 24px 22px;
+			text-align: center;
+		}
+		h1 { margin: 0 0 8px; font-size: 22px; color: #4A2A32; }
+		p { margin: 0 0 18px; font-size: 14px; color: #6E4B56; line-height: 1.45; }
+		button {
+			background: #FF73A1; color: #FFFFFF;
+			border: 3px solid #4A2A32; border-radius: 999px;
+			box-shadow: 0 4px 0 #4A2A32;
+			padding: 10px 24px; font-weight: 800; font-size: 15px;
+			text-shadow: 0 1px 0 #4A2A32; cursor: pointer;
+		}
+	</style>
+</head>
+<body>
+	<div class="card">
+		<h1 id="t">Mèo Gấp Giấy đang nghỉ một chút</h1>
+		<p id="d">Kết nối mạng đang tạm gián đoạn. Hãy kết nối lại để tải tiếp tờ giấy Origami nhé!</p>
+		<button id="b" onclick="location.reload()">Thử lại</button>
+	</div>
+	<script>
+		if (!(navigator.language || 'vi').toLowerCase().startsWith('vi')) {
+			document.documentElement.lang = 'en';
+			document.getElementById('t').textContent = 'Origami Cat is offline';
+			document.getElementById('d').textContent = 'Your connection paused. Reconnect and reload to continue folding!';
+			document.getElementById('b').textContent = 'Try Again';
+		}
+	</script>
+</body>
+</html>
